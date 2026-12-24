@@ -1,2 +1,10 @@
-# pixel-prints-socials
-About Me page for my business
+# DePixel8 Prints links page
+
+A static site: `index.html` (payment and contact links), `about.html` (bio), `style.css` and `images/`. No build step.
+
+## Publish with GitHub Pages
+
+1. In GitHub Desktop, choose File > Add local repository and pick this folder.
+2. Commit the files, then choose Publish repository. Untick "Keep this code private" (free accounts need a public repo for Pages).
+3. On github.com, open the repo's Settings > Pages. Under "Deploy from a branch", choose `main` and `/ (root)`, then Save.
+4. After a minute or two the site is at `https://winctrlaltdel.github.io/pixel-prints-socials/`.

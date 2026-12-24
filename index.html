@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DePixel8 Prints | Pay and connect</title>
+<meta name="description" content="Pay DePixel8 Prints with Venmo, Cash App or Chime, or get in touch on Facebook or by email.">
+<meta name="theme-color" content="#1b0638">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Main">
+  <a href="index.html" aria-current="page">Links</a>
+  <a href="about.html">About me</a>
+</nav>
+
+<main>
+  <h1 class="logo"><img src="images/logo.webp" width="1120" height="894" alt="DePixel8 Prints"></h1>
+
+  <div class="links">
+    <section aria-labelledby="pay">
+      <h2 id="pay">Send a payment</h2>
+      <p>Scan a code with your phone’s camera, or tap a button.</p>
+      <ul>
+        <li class="pay">
+          <img class="qr" src="images/qr-venmo.svg" width="148" height="148" alt="QR code to pay with Venmo">
+          <div>
+            <a class="block" href="https://venmo.com/u/mwolferstieg" target="_blank" rel="noopener"><span>Venmo<small>mwolferstieg</small></span></a>
+            <button class="block violet copy" type="button" data-copy="mwolferstieg" aria-label="Copy Venmo username" hidden><span>Copy username</span></button>
+          </div>
+        </li>
+        <li class="pay">
+          <img class="qr" src="images/qr-cashapp.svg" width="148" height="148" alt="QR code to pay with Cash App">
+          <div>
+            <a class="block" href="https://cash.app/$mwolferstieg" target="_blank" rel="noopener"><span>Cash App<small>$mwolferstieg</small></span></a>
+            <button class="block violet copy" type="button" data-copy="$mwolferstieg" aria-label="Copy Cash App username" hidden><span>Copy username</span></button>
+          </div>
+        </li>
+        <li class="pay">
+          <img class="qr" src="images/qr-chime.svg" width="148" height="148" alt="QR code to pay with Chime">
+          <div>
+            <a class="block" href="https://app.chime.com/link/qr?u=Michael-Wolferstieg-1" target="_blank" rel="noopener"><span>Chime<small>Michael-Wolferstieg-1</small></span></a>
+            <button class="block violet copy" type="button" data-copy="Michael-Wolferstieg-1" aria-label="Copy Chime username" hidden><span>Copy username</span></button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">Get in touch</h2>
+      <ul>
+        <li><a class="block violet" href="https://www.facebook.com/depixel8prints" target="_blank" rel="noopener"><span>Facebook<small>depixel8prints</small></span></a></li>
+        <li><a class="block violet" href="mailto:contact@pixel-prints.com"><span>Email<small>contact@pixel-prints.com</small></span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer>DePixel8 Prints</footer>
+<div id="status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>
+// Copy buttons only appear when the browser supports copying
+if (navigator.clipboard) {
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    var label = button.querySelector('span'), timer;
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      navigator.clipboard.writeText(button.dataset.copy).then(function () {
+        label.textContent = 'Copied';
+        document.getElementById('status').textContent = 'Copied ' + button.dataset.copy;
+      }, function () {
+        label.textContent = 'Failed';
+      }).then(function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { label.textContent = 'Copy username'; }, 1800);
+      });
+    });
+  });
+}
+</script>
+</body>
+</html>
