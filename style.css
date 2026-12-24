@@ -9,14 +9,18 @@
   --white: #f3eeff;
   --soft: #cdbcf0;
   --px: 6px;             /* one "pixel" of the stepped corners */
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+/* stepped pixel corners; --px can be changed per element */
+.block, .qr, .photo {
   --step: polygon(
     0 calc(2*var(--px)), var(--px) calc(2*var(--px)), var(--px) var(--px), calc(2*var(--px)) var(--px), calc(2*var(--px)) 0,
     calc(100% - 2*var(--px)) 0, calc(100% - 2*var(--px)) var(--px), calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(2*var(--px)), 100% calc(2*var(--px)),
     100% calc(100% - 2*var(--px)), calc(100% - var(--px)) calc(100% - 2*var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - 2*var(--px)) calc(100% - var(--px)), calc(100% - 2*var(--px)) 100%,
     calc(2*var(--px)) 100%, calc(2*var(--px)) calc(100% - var(--px)), var(--px) calc(100% - var(--px)), var(--px) calc(100% - 2*var(--px)), 0 calc(100% - 2*var(--px)));
 }
-
-* { box-sizing: border-box; margin: 0; }
 
 body {
   min-height: 100vh;
@@ -105,18 +109,38 @@ main {
 .block:focus-visible { outline-offset: 2px; }
 .links a.block { flex: 1; min-width: 0; }
 .violet { --face: var(--violet); --side: var(--violet-dark); --ink: var(--white); }
-.links p { margin: -8px 0 16px; color: var(--soft); }
-.links .pay { align-items: center; gap: 16px; }
-.pay > div { flex: 1; min-width: 0; display: grid; gap: 10px; }
-.qr { flex: none; width: 148px; height: 148px; } /* keep the white margin: scanners need it */
-.copy { width: 100%; font-size: 1.05rem; }
-.copy > span { min-height: 46px; padding: 8px; text-align: center; }
-.copy[hidden] { display: none; }
+.block[hidden] { display: none; }
+
+/* ---------- Payment pages (one QR code each) ---------- */
+.pay-page { max-width: 860px; gap: 28px 56px; align-content: center; justify-items: start; }
+.pay-title p { margin-top: 12px; color: var(--soft); max-width: 44ch; }
+.pay-actions { display: grid; gap: 14px; width: 100%; max-width: 360px; }
+.username { font-size: 1.5rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.back { justify-self: start; padding: 8px 0; }
+/* QR code as a printed tile. Keep dark on bright: scanners need the contrast */
+.qr { --px: 6px; position: relative; width: 222px; padding-bottom: 12px; }
+.qr::before {
+  content: "";
+  position: absolute; inset: 12px 0 0;
+  clip-path: var(--step);
+  background: repeating-linear-gradient(#0000 0 2px, #0004 2px 3px), var(--neon-dark);
+}
+.qr img { position: relative; display: block; width: 100%; height: auto; clip-path: var(--step); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Animated printer ---------- */
+.printer { width: 100%; max-width: 230px; margin: 0 auto; text-align: center; }
+.printer svg { display: block; width: 100%; height: auto; }
+.printer button {
+  margin-top: 10px; padding: 8px 12px;
+  border: 0; background: none; color: var(--soft);
+  font: inherit; font-size: .95rem; text-decoration: underline; cursor: pointer;
+}
+.printer button:hover { color: var(--white); }
 
 /* ---------- About ---------- */
 .photo {
   position: relative; max-width: 440px; width: 100%; margin: 0 auto;
-  --px: 12px;
   padding-bottom: 16px;
 }
 .photo::before {
@@ -144,15 +168,20 @@ main {
 
 footer { padding: 24px clamp(20px, 5vw, 64px); color: var(--soft); font-size: .95rem; }
 
-@media (max-width: 420px) {
-  .links .pay { gap: 12px; }
-  .qr { width: 132px; height: 132px; }
-  .pay .block small { font-size: .95rem; }
-  .pay .block > span { padding-left: 14px; padding-right: 10px; }
-}
 @media (min-width: 860px) {
   main { grid-template-columns: 1.1fr 1fr; }
+  main:has(> .logo) { grid-template-rows: auto 1fr; }
+  .links { grid-column: 2; grid-row: 1 / span 2; }
+  .printer { grid-column: 1; grid-row: 1; width: 190px; margin: 0; }
+  .logo { grid-column: 1; grid-row: 2; align-self: start; }
+  main.pay-page { grid-template-columns: auto 1fr; align-content: start; padding-top: 56px; }
+  .pay-page .qr { grid-row: 1 / span 2; width: 296px; align-self: start; }
   main.about-page { grid-template-columns: 5fr 7fr; align-items: start; padding-top: 40px; }
+}
+/* wide screens: printer sits in the empty left margin, under the menu */
+@media (min-width: 1680px) {
+  .printer { position: absolute; top: 96px; left: 64px; width: 230px; }
+  .logo { grid-row: 1 / span 2; align-self: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .logo img, .logo::after { animation: none; }

@@ -1,6 +1,6 @@
 # DePixel8 Prints links page
 
-A static site: `index.html` (payment and contact links), `about.html` (bio), `style.css` and `images/`. No build step.
+A static site: `index.html` (links), `venmo.html`, `cashapp.html` and `chime.html` (username and QR code for each app), `about.html` (bio), `style.css`, `copy.js` (copy button) and `images/`. No build step.
 
 ## Publish with GitHub Pages
 
